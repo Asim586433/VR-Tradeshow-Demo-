@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VR Tradeshow Demo - Interactive Prototype</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+        }
+        
+        header {
+            text-align: center;
+            padding: 30px;
+            background: rgba(0, 0, 0, 0.3);
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .logo {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            color: #fdbb2d;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 20px;
+            gap: 20px;
+        }
+        
+        .vr-demo {
+            flex: 2;
+            min-width: 300px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .vr-environment {
+            background: linear-gradient(135deg, #2c3e50, #4ca1af);
+            height: 400px;
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .product-showcase {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .product {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+            width: 150px;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .product.active {
+            background: rgba(253, 187, 45, 0.2);
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .product-icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .product-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .control-item {
+            text-align: center;
+            padding: 10px 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            min-width: 120px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .control-item:hover {
+            background: rgba(253, 187, 45, 0.2);
+        }
+        
+        .control-icon {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+        
+        .demo-info {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .info-section {
+            margin-bottom: 25px;
+        }
+        
+        h2 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+            padding-bottom: 8px;
+            color: #fdbb2d;
+        }
+        
+        h3 {
+            font-size: 1.4rem;
+            margin: 15px 0;
+            color: #fdbb2d;
+        }
+        
+        p {
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .feature {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 15px;
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+        }
+        
+        .feature-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: #4ca1af;
+        }
+        
+        .interaction-demo {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            text-align: center;
+        }
+        
+        .demo-btn {
+            background: linear-gradient(135deg, #fdbb2d, #b21f1f);
+            border: none;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 10px;
+        }
+        
+        .demo-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .instructions {
+            margin-top: 30px;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .steps {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .step {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 20px;
+            width: 200px;
+            text-align: center;
+        }
+        
+        .step-number {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #fdbb2d;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            opacity: 0.8;
+            background: rgba(0, 0, 0, 0.3);
+            border-top: 2px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .product-details {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 20px;
+            min-height: 150px;
+            display: none;
+        }
+        
+        .product-details.active {
+            display: block;
+        }
+        
+        .product-view {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto;
+            position: relative;
+            perspective: 1000px;
+            display: none;
+        }
+        
+        .product-view.active {
+            display: block;
+        }
+        
+        .product-3d {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.5s;
+        }
+        
+        .product-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 4rem;
+            color: #fff;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+        
+        .product-back {
+            transform: rotateY(180deg);
+            background: rgba(253, 187, 45, 0.2);
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .product-showcase {
+                justify-content: center;
+            }
+            
+            .vr-environment {
+                height: 300px;
+            }
+        }
+        
+        /* Animation for VR environment */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .product {
+            animation: float 5s infinite ease-in-out;
+        }
+        
+        .product:nth-child(2) {
+            animation-delay: 1s;
+        }
+        
+        .product:nth-child(3) {
+            animation-delay: 2s;
+        }
+        
+        /* VR Goggles Effect */
+        .vr-goggles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.9) 70%);
+            border-radius: 50%;
+            opacity: 0.7;
+            pointer-events: none;
+        }
+        
+        /* Simulation of VR headset view */
+        .vr-view {
+            position: absolute;
+            width: 90%;
+            height: 80%;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">VR SHOWCASE</div>
+            <h1>Immersive Tradeshow Experience</h1>
+            <p class="subtitle">Interactive VR Demo Prototype - Experience how visitors will interact with your products in our virtual reality environment</p>
+        </header>
+        
+        <div class="main-content">
+            <div class="vr-demo">
+                <h2>VR Environment</h2>
+                <div class="vr-environment">
+                    <div class="vr-goggles"></div>
+                    <div class="vr-view"></div>
+                    
+                    <div class="product-view" id="product-view">
+                        <div class="product-3d" id="product-3d">
+                            <div class="product-face product-front">
+                                <i class="fas fa-robot" id="product-icon"></i>
+                            </div>
+                            <div class="product-face product-back">
+                                <i class="fas fa-cogs" id="product-icon-back"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="product-showcase">
+                        <div class="product" data-product="1">
+                            <div class="product-icon"><i class="fas fa-robot"></i></div>
+                            <div class="product-title">Automation Bot</div>
+                            <div class="product-desc">Demo A</div>
+                        </div>
+                        <div class="product" data-product="2">
+                            <div class="product-icon"><i class="fas fa-microchip"></i></div>
+                            <div class="product-title">Smart Chip</div>
+                            <div class="product-desc">Demo B</div>
+                        </div>
+                        <div class="product" data-product="3">
+                            <div class="product-icon"><i class="fas fa-wind"></i></div>
+                            <div class="product-title">Eco Device</div>
+                            <div class="product-desc">Demo C</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="controls">
+                    <div class="control-item" id="look-control">
+                        <div class="control-icon"><i class="fas fa-eye"></i></div>
+                        <div>Look & Point</div>
+                    </div>
+                    <div class="control-item" id="click-control">
+                        <div class="control-icon"><i class="fas fa-mouse-pointer"></i></div>
+                        <div>Click to Interact</div>
+                    </div>
+                    <div class="control-item" id="rotate-control">
+                        <div class="control-icon"><i class="fas fa-hand-pointer"></i></div>
+                        <div>Swipe to Rotate</div>
+                    </div>
+                </div>
+                
+                <div class="product-details" id="product-details">
+                    <h3>Product Information</h3>
+                    <p>Select a product to view details and interact with it.</p>
+                </div>
+            </div>
+            
+            <div class="demo-info">
+                <div class="info-section">
+                    <h2>Experience Overview</h2>
+                    <p>This prototype demonstrates how visitors will interact with your products in the VR environment at the tradeshow booth.</p>
+                    <p>Using the simulated controls, users can explore product features, interact with 3D models, and access information through an intuitive interface.</p>
+                </div>
+                
+                <div class="features">
+                    <div class="feature">
+                        <div class="feature-icon"><i class="fas fa-vr-cardboard"></i></div>
+                        <div class="feature-title">Immersive Experience</div>
+                        <div class="feature-desc">Full VR environment with 360° view</div>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon"><i class="fas fa-hand-point-up"></i></div>
+                        <div class="feature-title">Natural Interactions</div>
+                        <div class="feature-desc">Intuitive hand gestures and controls</div>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+                        <div class="feature-title">Optimized Performance</div>
+                        <div class="feature-desc">Smooth experience even on mobile VR</div>
+                    </div>
+                </div>
+                
+                <div class="interaction-demo">
+                    <h3>Try VR Interactions</h3>
+                    <p>Click the buttons to simulate different VR interactions</p>
+                    <button class="demo-btn" onclick="simulateInteraction('look')">Look & Point</button>
+                    <button class="demo-btn" onclick="simulateInteraction('click')">Click to Interact</button>
+                    <button class="demo-btn" onclick="simulateInteraction('rotate')">Swipe to Rotate</button>
+                    <div id="interaction-result" style="margin-top: 15px; min-height: 30px;"></div>
+                </div>
+                
+                <div class="instructions">
+                    <h3>How It Will Work At The Tradeshow</h3>
+                    <div class="steps">
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <div class="step-desc">Visitors put on VR headset</div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <div class="step-desc">They enter virtual booth environment</div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <div class="step-desc">Explore products through natural interactions</div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">4</div>
+                            <div class="step-desc">Access detailed information and demos</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>VR Tradeshow Demo Prototype | Created with placeholder data for client presentation</p>
+            <p>Final version will include actual product models, branding, and optimized VR performance</p>
+        </footer>
+    </div>
+
+    <script>
+        // Current active product
+        let activeProduct = null;
+        let rotationAngle = 0;
+        
+        // Product data
+        const products = {
+            1: {
+                name: "Automation Bot",
+                icon: "fa-robot",
+                description: "Advanced automation solution for industrial applications. Features AI-powered decision making and precision movement.",
+                features: ["AI-Powered", "24/7 Operation", "Precision Engineering", "Easy Integration"]
+            },
+            2: {
+                name: "Smart Chip",
+                icon: "fa-microchip",
+                description: "Next-generation processing chip with neural network capabilities. Ideal for IoT devices and edge computing.",
+                features: ["Neural Network", "Low Power", "High Performance", "IoT Ready"]
+            },
+            3: {
+                name: "Eco Device",
+                icon: "fa-wind",
+                description: "Sustainable energy device that harnesses wind and solar power. Reduces carbon footprint by up to 40%.",
+                features: ["Solar & Wind", "Energy Storage", "Smart Grid Ready", "Eco Friendly"]
+            }
+        };
+        
+        // Initialize the demo
+        function initDemo() {
+            // Add event listeners to products
+            const productElements = document.querySelectorAll('.product');
+            productElements.forEach(product => {
+                product.addEventListener('click', () => {
+                    selectProduct(product.dataset.product);
+                });
+            });
+            
+            // Add event listeners to controls
+            document.getElementById('look-control').addEventListener('click', () => simulateInteraction('look'));
+            document.getElementById('click-control').addEventListener('click', () => simulateInteraction('click'));
+            document.getElementById('rotate-control').addEventListener('click', () => simulateInteraction('rotate'));
+            
+            // Initialize swipe for rotation
+            initSwipe();
+        }
+        
+        // Select a product
+        function selectProduct(productId) {
+            // Remove active class from all products
+            const productElements = document.querySelectorAll('.product');
+            productElements.forEach(product => {
+                product.classList.remove('active');
+            });
+            
+            // Add active class to selected product
+            document.querySelector(`.product[data-product="${productId}"]`).classList.add('active');
+            
+            // Update product details
+            const product = products[productId];
+            const productDetails = document.getElementById('product-details');
+            productDetails.innerHTML = `
+                <h3>${product.name}</h3>
+                <p>${product.description}</p>
+                <h3>Key Features:</h3>
+                <ul>
+                    ${product.features.map(feature => `<li>${feature}</li>`).join('')}
+                </ul>
+            `;
+            productDetails.classList.add('active');
+            
+            // Show 3D product view
+            const productView = document.getElementById('product-view');
+            productView.classList.add('active');
+            
+            // Update product icon
+            document.getElementById('product-icon').className = `fas ${product.icon}`;
+            document.getElementById('product-icon-back').className = `fas ${product.icon}`;
+            
+            activeProduct = productId;
+        }
+        
+        // Simulate VR interactions
+        function simulateInteraction(type) {
+            const result = document.getElementById('interaction-result');
+            let message = '';
+            
+            switch(type) {
+                case 'look':
+                    message = 'Product information displayed: Detailed specifications and features are now visible.';
+                    break;
+                case 'click':
+                    if (activeProduct) {
+                        message = `Product demo activated: Now showing interactive functionality of ${products[activeProduct].name}.`;
+                    } else {
+                        message = 'Please select a product first to interact with.';
+                    }
+                    break;
+                case 'rotate':
+                    if (activeProduct) {
+                        rotateProduct();
+                        message = 'Product model rotating: Viewing the product from different angles.';
+                    } else {
+                        message = 'Please select a product first to rotate.';
+                    }
+                    break;
+            }
+            
+            result.innerHTML = `<div style="background: rgba(255,255,255,0.2); padding: 10px; border-radius: 5px;">${message}</div>`;
+            
+            // Remove the result after 4 seconds
+            setTimeout(() => {
+                result.innerHTML = '';
+            }, 4000);
+        }
+        
+        // Rotate product
+        function rotateProduct() {
+            rotationAngle += 180;
+            document.getElementById('product-3d').style.transform = `rotateY(${rotationAngle}deg)`;
+        }
+        
+        // Initialize swipe detection for rotation
+        function initSwipe() {
+            const productView = document.getElementById('product-view');
+            let startX = 0;
+            
+            productView.addEventListener('touchstart', (e) => {
+                startX = e.touches[0].clientX;
+            });
+            
+            productView.addEventListener('touchmove', (e) => {
+                if (!startX) return;
+                
+                const currentX = e.touches[0].clientX;
+                const diffX = startX - currentX;
+                
+                if (Math.abs(diffX) > 50) {
+                    rotateProduct();
+                    startX = null;
+                }
+            });
+            
+            // Also support mouse drag for desktop
+            productView.addEventListener('mousedown', (e) => {
+                startX = e.clientX;
+            });
+            
+            productView.addEventListener('mousemove', (e) => {
+                if (!startX) return;
+                
+                const currentX = e.clientX;
+                const diffX = startX - currentX;
+                
+                if (Math.abs(diffX) > 50) {
+                    rotateProduct();
+                    startX = null;
+                }
+            });
+            
+            productView.addEventListener('mouseup', () => {
+                startX = 0;
+            });
+        }
+        
+        // Initialize the demo when page loads
+        window.addEventListener('load', initDemo);
+    </script>
+</body>
+</html>
